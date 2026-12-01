@@ -34,8 +34,24 @@ A centralização das ocorrências em uma plataforma web acessível permite tran
 * **Banco de Dados:** MongoDB Atlas com Mongoose.
 
 ---
+## 3. Instalação e execução
 
-## 3. Estrutura do Projeto
+Pré-requisitos: Node.js 18+ e uma conta no MongoDB Atlas.
+
+1. Clone o repositório e acesse a pasta:
+   `git clone <url> && cd EcoAlerta-monitoramento-ambiental`
+2. Instale as dependências: `npm install`
+3. Copie `.env.example` para `.env` e preencha a `MONGO_URI`
+   com a string de conexão do seu cluster no MongoDB Atlas.
+4. Inicie o servidor: `npm start`
+5. Acesse http://localhost:3000
+
+O banco `monitoramento` e a coleção `ocorrencias` são criados
+automaticamente no primeiro cadastro. Os dados persistem após
+reiniciar o servidor, pois ficam no Atlas e não na memória.
+
+---
+## 4. Estrutura do Projeto
 
 ```text
 monitoramento-ambiental/
@@ -55,18 +71,4 @@ monitoramento-ambiental/
 ├── README.md                 # Documentação do projeto
 └── server.js                 # Servidor principal Express
 
-## 4. Instalação e execução
 
-Pré-requisitos: Node.js 18+ e uma conta no MongoDB Atlas.
-
-1. Clone o repositório e acesse a pasta:
-   `git clone <url> && cd EcoAlerta-monitoramento-ambiental`
-2. Instale as dependências: `npm install`
-3. Copie `.env.example` para `.env` e preencha a `MONGO_URI`
-   com a string de conexão do seu cluster no MongoDB Atlas.
-4. Inicie o servidor: `npm start`
-5. Acesse http://localhost:3000
-
-O banco `monitoramento` e a coleção `ocorrencias` são criados
-automaticamente no primeiro cadastro. Os dados persistem após
-reiniciar o servidor, pois ficam no Atlas e não na memória.
