@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoAlerta - Monitoramento Ambiental Inteligente</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Cabeçalho semântico -->
+  <header id="cabecalho">
+    <div class="container">
+      <h1>🌱 EcoAlerta</h1>
+      <p>Sistema Comunitário de Monitoramento Ambiental Inteligente</p>
+    </div>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main class="container">
+    <!-- Área 1: Dashboard de Indicadores -->
+    <section id="dashboard" class="secao">
+      <h2>📊 Painel de Indicadores</h2>
+      <div class="cards-dashboard">
+        <div class="card-indicador">
+          <span class="numero" id="total-ocorrencias">0</span>
+          <span class="rotulo">Total de Ocorrências</span>
+        </div>
+        <div class="card-indicador destaque-alta">
+          <span class="numero" id="total-alta">0</span>
+          <span class="rotulo">Prioridade Alta (Críticas)</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout-duas-colunas">
+      <!-- Área 2: Formulário de Cadastro -->
+      <section id="cadastro" class="secao">
+        <h2>📝 Registrar Ocorrência</h2>
+        <form id="form-ocorrencia" novalidate>
+          <div class="campo">
+            <label for="local">Local da Ocorrência *</label>
+            <input type="text" id="local" name="local" placeholder="Ex: Praça Central, Rua das Flores, 120" required>
+          </div>
+
+          <div class="campo">
+            <label for="categoria">Categoria Ambiental *</label>
+            <select id="categoria" name="categoria" required>
+              <option value="">Selecione uma categoria...</option>
+              <option value="Descarte irregular de resíduos">Descarte irregular de resíduos</option>
+              <option value="Poluição do ar ou sonora">Poluição do ar ou sonora</option>
+              <option value="Desperdício ou vazamento de água">Desperdício ou vazamento de água</option>
+              <option value="Desmatamento ou queimada">Desmatamento ou queimada</option>
+              <option value="Poluição de córrego ou rio">Poluição de córrego ou rio</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="prioridade">Nível de Prioridade *</label>
+            <select id="prioridade" name="prioridade" required>
+              <option value="">Selecione a prioridade...</option>
+              <option value="Baixa">Baixa</option>
+              <option value="Média">Média</option>
+              <option value="Alta">Alta</option>
+            </select>
+            <!-- Aviso visual dinâmico quando Prioridade Alta é selecionada -->
+            <div id="aviso-prioridade-alta" class="alerta-alta oculto">
+              ⚠️ <strong>Atenção:</strong> Ocorrências de <strong>Prioridade Alta</strong> indicam risco ambiental imediato e ganham destaque crítico no painel!
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="descricao">Descrição Detalhada *</label>
+            <textarea id="descricao" name="descricao" rows="4" placeholder="Descreva o problema ambiental observado..." required></textarea>
+          </div>
+
+          <button type="submit" id="btn-enviar">Registrar Ocorrência</button>
+        </form>
+
+        <!-- Mensagem de feedback (validação, sucesso ou erro do servidor) -->
+        <div id="mensagem-feedback" class="feedback oculto"></div>
+      </section>
+
+      <!-- Área 3: Consulta e Filtro de Registros -->
+      <section id="consulta" class="secao">
+        <div class="cabecalho-consulta">
+          <h2>📋 Ocorrências Registradas</h2>
+          <div class="filtro-box">
+            <label for="filtro-prioridade">Filtrar por prioridade:</label>
+            <select id="filtro-prioridade">
+              <option value="Todas">Todas</option>
+              <option value="Alta">Alta</option>
+              <option value="Média">Média</option>
+              <option value="Baixa">Baixa</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="lista-ocorrencias" class="lista-cards">
+          <p class="texto-vazio">Carregando ocorrências...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Rodapé semântico -->
+  <footer id="rodape">
+    <div class="container">
+      <p>FIAP - 2º Ano de Ciência da Computação | Application Development (2026)</p>
+      <p>Alinhado à ODS 11 (Cidades e Comunidades Sustentáveis) e ODS 6 (Água Potável e Saneamento)</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

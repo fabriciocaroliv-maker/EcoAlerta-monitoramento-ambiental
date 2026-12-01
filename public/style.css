@@ -1,0 +1,352 @@
+/* Reset básico e tipografia */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f0f4f3;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  width: 92%;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* Cabeçalho */
+#cabecalho {
+  background-color: #1b4332;
+  color: #ffffff;
+  padding: 1.5rem 0;
+  border-bottom: 4px solid #40916c;
+}
+
+#cabecalho h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.3rem;
+}
+
+#cabecalho p {
+  color: #d8f3dc;
+  font-size: 0.95rem;
+}
+
+/* Conteúdo Principal */
+main {
+  flex: 1;
+  padding: 1.5rem 0;
+}
+
+.secao {
+  background-color: #ffffff;
+  border: 1px solid #d1fae5;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.secao h2 {
+  color: #1b4332;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 0.5rem;
+}
+
+/* Dashboard com Flexbox */
+.cards-dashboard {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.card-indicador {
+  flex: 1;
+  min-width: 200px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 6px solid #2d6a4f;
+  border-radius: 8px;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-indicador.destaque-alta {
+  border-left-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.card-indicador .numero {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #0f172a;
+}
+
+.card-indicador.destaque-alta .numero {
+  color: #dc2626;
+}
+
+.card-indicador .rotulo {
+  font-size: 0.95rem;
+  color: #475569;
+  margin-top: 0.25rem;
+}
+
+/* Layout de Cadastro e Consulta em Flexbox */
+.layout-duas-colunas {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+#cadastro {
+  flex: 1;
+}
+
+#consulta {
+  flex: 1.4;
+}
+
+/* Formulário */
+.campo {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.campo label {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 0.65rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: #2d6a4f;
+}
+
+button#btn-enviar,
+.btn-voltar {
+  background-color: #2d6a4f;
+  color: #ffffff;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+button#btn-enviar:hover,
+.btn-voltar:hover {
+  background-color: #1b4332;
+}
+
+/* Alertas e Feedbacks */
+.oculto {
+  display: none !important;
+}
+
+.alerta-alta {
+  margin-top: 0.5rem;
+  padding: 0.7rem;
+  background-color: #fee2e2;
+  border: 1px solid #ef4444;
+  color: #991b1b;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.feedback {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.feedback.sucesso {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #22c55e;
+}
+
+.feedback.erro {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #ef4444;
+}
+
+/* Cabeçalho da Consulta e Filtro */
+.cabecalho-consulta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.cabecalho-consulta h2 {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.filtro-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.filtro-box select {
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+}
+
+/* Lista de Ocorrências */
+.lista-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-ocorrencia {
+  border: 1px solid #cbd5e1;
+  border-left: 6px solid #64748b;
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: #f8fafc;
+}
+
+/* Destaque obrigatório para prioridade Alta */
+.card-ocorrencia.prioridade-alta {
+  border-color: #fca5a5;
+  border-left: 6px solid #dc2626;
+  background-color: #fef2f2;
+}
+
+.card-ocorrencia.prioridade-media {
+  border-left-color: #f59e0b;
+}
+
+.card-ocorrencia.prioridade-baixa {
+  border-left-color: #10b981;
+}
+
+.card-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  gap: 0.5rem;
+}
+
+.card-categoria {
+  font-weight: bold;
+  color: #1e293b;
+}
+
+.badge-prioridade {
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.badge-alta {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.badge-media {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge-baixa {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.card-local {
+  font-size: 0.9rem;
+  color: #334155;
+  margin-bottom: 0.4rem;
+}
+
+.card-descricao {
+  font-size: 0.95rem;
+  color: #475569;
+  margin-bottom: 0.5rem;
+}
+
+.card-data {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.pagina-erro {
+  text-align: center;
+  max-width: 500px;
+}
+
+.pagina-erro p {
+  margin-bottom: 1.5rem;
+}
+
+/* Rodapé */
+#rodape {
+  background-color: #1b4332;
+  color: #d8f3dc;
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.85rem;
+  margin-top: auto;
+}
+
+/* Responsividade com Media Queries (Dispositivos Móveis) */
+@media (max-width: 768px) {
+  .layout-duas-colunas {
+    flex-direction: column;
+  }
+
+  #cadastro,
+  #consulta {
+    width: 100%;
+  }
+
+  .cabecalho-consulta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
